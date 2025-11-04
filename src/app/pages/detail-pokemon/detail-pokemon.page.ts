@@ -24,7 +24,7 @@ import { Router } from '@angular/router';
 })
 export class DetailPokemonPage {
 
-  @Input() id! :number;
+  @Input() id!:number;
 
   private servicioPokemon : SPokemon = inject(SPokemon);
 
@@ -46,7 +46,7 @@ export class DetailPokemonPage {
     });
     loading.present();
     console.log(`El id es: ${this.id}`);
-    this.servicioPokemon.getPokemon( this.id )
+    this.servicioPokemon.getPokemons( this.id )
     .then( ( pokemon: IPokemon ) => this.pokemon = pokemon )
     .finally(()=>{
       loading.dismiss();
