@@ -40,17 +40,9 @@ export class DetailPokemonPage {
     });
   }
 
-  async ionViewWillEnter(){
-    let loading = await this.loadingCtroller.create({
-          message: 'Cargando...',
-    });
-    loading.present();
-    console.log(`El id es: ${this.id}`);
-    this.servicioPokemon.getPokemons( this.id )
-    .then( ( pokemon: IPokemon ) => this.pokemon = pokemon )
-    .finally(()=>{
-      loading.dismiss();
-    });
+  ionViewWillEnter(){
+    this.servicioPokemon.getPokemon(this.id)
+    .then(( pokemon: IPokemon ) => this.pokemon = pokemon )
   }
 
   goBack(){
